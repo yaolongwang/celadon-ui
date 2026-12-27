@@ -1,0 +1,272 @@
+.celadon-top-bar,
+.celadon-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  color: var(--celadon-text);
+  min-width: 0;
+}
+.celadon-top-bar {
+  min-height: 52px;
+  padding-inline: 16px;
+}
+.celadon-top-heading,
+.celadon-section-header > h2 {
+  flex: 1;
+  min-width: 0;
+}
+.celadon-top-heading > :is(h1, p),
+.celadon-section-header > h2,
+.celadon-toolbar-pill .celadon-chrome-face > span:last-child {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.celadon-top-heading > h1 {
+  font-size: 18px;
+  font-weight: 708;
+  line-height: 24px;
+}
+.celadon-top-heading > p {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--celadon-muted);
+}
+.celadon-section-header {
+  padding: 23.33px 32px 8.67px;
+  &:first-child,
+  .celadon-top-bar + & {
+    padding-top: 18px;
+  }
+  & > h2 {
+    font-size: 12px;
+    font-weight: 575;
+    line-height: 16px;
+    color: var(--celadon-muted);
+  }
+}
+.celadon-text-button,
+.celadon-toolbar-more {
+  appearance: none;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--celadon-accent);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  &:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--celadon-focus);
+    outline-offset: -2px;
+  }
+  &:is(:active, [aria-expanded="true"]):not(:disabled, [aria-disabled="true"])
+    > .celadon-chrome-face {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+.celadon-chrome-face {
+  display: block;
+  box-sizing: border-box;
+  border-radius: inherit;
+  padding: 8px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.celadon-top-back {
+  flex: none;
+  border-radius: 50%;
+  color: var(--celadon-text);
+  & > .celadon-chrome-face {
+    padding: 8px;
+    background: color-mix(
+      in srgb,
+      var(--celadon-surface) 48%,
+      var(--celadon-page)
+    );
+    box-shadow:
+      inset 0 1px var(--celadon-glass-line),
+      inset 0 -1px var(--celadon-glass-depth),
+      0 3px 6px -2px var(--celadon-glass-depth);
+  }
+  & svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+}
+.celadon-floating-toolbar:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.celadon-toolbar-pill {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  padding-inline: 8px;
+  height: 56px;
+  border-radius: 999px;
+  color: var(--celadon-text);
+  --celadon-glass-tint: #f5f5f5;
+  --celadon-glass-opacity: 60%;
+  --celadon-glass-blur: 8.33px;
+  --celadon-glass-mix: brightness(1.46);
+  & > button {
+    color: inherit;
+    width: 72px;
+    min-width: 0;
+    border-radius: 24px;
+    font-size: 10px;
+    line-height: 14px;
+  }
+  & .celadon-chrome-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 4px;
+    background-image: radial-gradient(
+      circle 140px at var(--celadon-press-at, center),
+      rgb(255 255 255 / calc(0.135 * var(--celadon-press-light, 0))),
+      transparent
+    );
+    & > span {
+      max-width: 100%;
+    }
+    & > svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  &[data-compact] {
+    height: 44px;
+    & > button {
+      font-size: 16px;
+      line-height: 22px;
+    }
+    & .celadon-chrome-face {
+      height: 40px;
+    }
+  }
+}
+:where([data-theme="dark"]) .celadon-toolbar-pill {
+  --celadon-glass-tint: #262626;
+  --celadon-glass-opacity: 70%;
+  --celadon-glass-mix: brightness(.9);
+}
+:where([data-theme="dark"]) .celadon-top-back > .celadon-chrome-face {
+  background: #212121;
+}
+.celadon-toolbar-dots {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  &::before {
+    content: "";
+    border-radius: 50%;
+    width: 3.5px;
+    height: 3.5px;
+    background: currentColor;
+    box-shadow:
+      0 -6.5px currentColor,
+      0 6.5px currentColor;
+  }
+}
+.celadon-toolbar-menu {
+  --celadon-glass-mix: var(--celadon-popup-mix);
+  --celadon-glass-blur: 8.89px;
+  --celadon-glass-blend: var(--celadon-popup-blend);
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(196px, 100vw - 24px, var(--available-width, 100vw));
+  max-height: var(--available-height, 80dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px;
+  padding: 8px;
+  color: var(--celadon-text);
+  transform-origin: var(--transform-origin, bottom right);
+  & [role="menuitem"] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 15px;
+    line-height: 22px;
+    border-radius: 20px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    user-select: none;
+    & > svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+    &[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    &:is([data-highlighted], :active):not([aria-disabled="true"]) {
+      background: var(--celadon-fill);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--celadon-focus);
+      outline-offset: -2px;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .celadon-chrome-face {
+    transform: var(--celadon-press-transform, none);
+    transition: background-color 0.13s;
+  }
+  .celadon-toolbar-pill {
+    transform-origin: bottom;
+    animation: celadon-toolbar-appear 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .celadon-toolbar-menu {
+    transition:
+      opacity 0.15s,
+      scale 0.22s cubic-bezier(0.2, 0.85, 0.25, 1);
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+}
+@keyframes celadon-toolbar-appear {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}

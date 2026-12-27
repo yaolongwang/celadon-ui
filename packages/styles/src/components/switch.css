@@ -1,0 +1,236 @@
+@property --celadon-switch-position {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:where(:root, [data-theme="light"]) {
+  --celadon-switch-off: rgb(0 0 0 / 16%);
+}
+:where([data-theme="dark"]) {
+  --celadon-switch-off: rgb(255 255 255 / 25%);
+}
+
+.celadon-switch {
+  @apply inline-flex items-center justify-center appearance-none select-none;
+  box-sizing: border-box;
+  vertical-align: middle;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  --celadon-switch-rest: 0;
+
+  &[aria-checked="true"] {
+    --celadon-switch-rest: 1;
+  }
+
+  &:focus-visible .celadon-switch-track {
+    outline: 2px solid var(--celadon-focus);
+    outline-offset: 3px;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+
+  &[data-loading]:not([data-disabled]) {
+    cursor: progress;
+  }
+
+  &:is(:active, [data-dragging]):not(
+      :disabled,
+      [data-disabled],
+      [data-readonly]
+    )
+    .celadon-switch-track {
+    box-shadow: inset 0 0 0 12px rgb(255 255 255 / 20%);
+  }
+}
+
+.celadon-switch-track {
+  --celadon-switch-position: var(
+    --celadon-switch-drag,
+    var(--celadon-switch-rest)
+  );
+  display: block;
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--celadon-accent) clamp(0%, var(--celadon-switch-position) * 100%, 100%),
+    var(--celadon-switch-off)
+  );
+}
+
+.celadon-switch-thumb {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: calc(3px + 20px * var(--celadon-switch-position));
+  width: 18px;
+  border-radius: 999px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  &::before {
+    background-color: white;
+    box-shadow: 0 1.14px 2.29px rgb(0 0 0 / 10%);
+  }
+
+  &::after {
+    width: 18px;
+    margin-inline: auto;
+    background:
+      radial-gradient(circle at 50% 1px, white 0.75px, transparent 1.25px),
+      conic-gradient(from 90deg, transparent, white 270deg, transparent 270deg);
+    mask-image: radial-gradient(circle, transparent 6.75px, black 7.25px);
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+.celadon-switch[data-loading] {
+  & .celadon-switch-track {
+    --celadon-switch-position: var(--celadon-switch-rest);
+  }
+  & .celadon-switch-thumb::before {
+    scale: 0;
+  }
+  & .celadon-switch-thumb::after {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes celadon-switch-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celadon-switch-thumb::before,
+  .celadon-switch-thumb::after {
+    transition:
+      scale 150ms cubic-bezier(0.3, 0, 0.1, 1),
+      opacity 150ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  .celadon-switch[data-loading] {
+    & .celadon-switch-thumb::before,
+    & .celadon-switch-thumb::after {
+      transition-duration: 500ms;
+    }
+    & .celadon-switch-thumb::after {
+      animation: celadon-switch-spin 800ms linear infinite;
+    }
+  }
+
+  /* The two 400ms response springs, sampled every 25ms up to rest. */
+  .celadon-switch-track {
+    transition:
+      --celadon-switch-position 500ms
+        linear(
+          0,
+          0.064,
+          0.21,
+          0.387,
+          0.561,
+          0.713,
+          0.834,
+          0.924,
+          0.984,
+          1.021,
+          1.04,
+          1.046,
+          1.044,
+          1.038,
+          1.03,
+          1.022,
+          1.014,
+          1.009,
+          1.004,
+          1.001,
+          1
+        ),
+      box-shadow 240ms cubic-bezier(0.2, 0, 0.1, 1);
+  }
+
+  .celadon-switch[data-dragging] .celadon-switch-track {
+    transition: box-shadow 240ms ease-out;
+  }
+
+  .celadon-switch[data-attaching] .celadon-switch-track {
+    transition-timing-function:
+      linear(
+        0,
+        0.062,
+        0.202,
+        0.366,
+        0.526,
+        0.664,
+        0.776,
+        0.861,
+        0.922,
+        0.964,
+        0.99,
+        1.005,
+        1.012,
+        1.015,
+        1.015,
+        1.013,
+        1.01,
+        1.008,
+        1.006,
+        1.004,
+        1
+      ),
+      ease-out;
+  }
+
+  .celadon-switch:not([data-dragging], [data-attaching]) .celadon-switch-thumb {
+    /* A capsule grows from the leading inset, then compresses on overshoot. */
+    --celadon-stretch: min(
+      var(--celadon-switch-position) / .347258,
+      (1 - var(--celadon-switch-position)) / .652742
+    );
+    width: calc(18px + 5.4px * var(--celadon-stretch));
+  }
+}
+
+@media (forced-colors: active) {
+  .celadon-switch-track {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  .celadon-switch-thumb::before {
+    background-color: ButtonFace;
+  }
+
+  .celadon-switch-thumb::after {
+    background: conic-gradient(ButtonFace 270deg, transparent 270deg);
+  }
+
+  .celadon-switch[aria-checked="true"] .celadon-switch-track {
+    background-color: Highlight;
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 1020" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2=".45" y2="1">
+      <stop stop-color="#1532ad"/><stop offset=".36" stop-color="#528ffc"/><stop offset=".66" stop-color="#bdeaff"/><stop offset="1" stop-color="#064cf1"/>
+    </linearGradient>
+    <linearGradient id="crest" x1=".35" y1=".1" x2=".7" y2=".89">
+      <stop stop-color="#87e7ff"/><stop offset=".26" stop-color="#e8ffff"/><stop offset=".39" stop-color="#90caff"/><stop offset=".6" stop-color="#487bf9"/><stop offset="1" stop-color="#222298"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".33" x2=".61" y2=".9">
+      <stop stop-color="#aef6ff"/><stop offset=".26" stop-color="#46ceff"/><stop offset=".65" stop-color="#175eff"/><stop offset="1" stop-color="#1820a5"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".55" y1="0" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#bae7ff"/><stop offset=".68" stop-color="#318bff"/><stop offset="1" stop-color="#3559ee"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#d9faff"/><stop offset="1" stop-color="#9afaff" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <rect width="540" height="1020" fill="url(#sky)"/>
+  <ellipse cx="504" cy="430" rx="343" ry="390" fill="url(#halo)"/>
+  <path fill="url(#crest)" d="M-42 316C126 389 103 606 314 622S593 410 631 269L600 1090H-35Z"/>
+  <path fill="url(#fold)" d="M-37 408C99 445 69 671 332 660C518 652 576 536 621 393V1112H-39Z"/>
+  <path fill="url(#light)" d="M-15 587C168 773 369 628 394 521C415 433 468 355 582 328V1100H-46Z"/>
+  <path fill="url(#crest)" d="M566 326C391 439 531 558 313 675C191 740 55 716-45 858V1080H621Z"/>
+  <path fill="url(#fold)" d="M-28 1019C154 735 492 819 559 437V1050H-60Z"/>
+  <path fill="none" stroke="#e8ffff" stroke-width="18" opacity=".8" filter="url(#soft)" d="M-34 903C125 604 426 830 570 397"/>
+  <path fill="url(#light)" d="M589 692C431 911 231 748 91 1076H580Z"/>
+</svg>

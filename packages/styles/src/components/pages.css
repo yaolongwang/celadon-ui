@@ -1,0 +1,82 @@
+@layer components {
+  .celadon-page-home,
+  .celadon-page-detail {
+    transition:
+      transform 350ms cubic-bezier(0.3, 0.1, 0.3, 1),
+      filter 350ms cubic-bezier(0.3, 0.1, 0.3, 1),
+      visibility 350ms,
+      /* Iris spring, stiffness 260 and damping 35.5, sampled every 35ms. */
+        translate 700ms
+        linear(
+          0,
+          0.107,
+          0.2965,
+          0.4762,
+          0.6211,
+          0.7303,
+          0.8097,
+          0.8665,
+          0.9066,
+          0.9347,
+          0.9545,
+          0.9683,
+          0.9779,
+          0.9846,
+          0.9893,
+          0.9925,
+          0.9948,
+          0.9964,
+          0.9975,
+          0.9982,
+          1
+        );
+  }
+
+  .celadon-page-home[inert] {
+    visibility: hidden;
+    transform: translateX(-30%);
+    filter: brightness(0.5);
+  }
+
+  .celadon-page-detail {
+    z-index: 1;
+  }
+
+  /* Binding after first paint must not animate the detail out of view. */
+  .celadon-page-detail:not([data-page-ready]) {
+    transition: none;
+  }
+
+  .celadon-page-detail[inert] {
+    visibility: hidden;
+    transform: translateX(100%);
+  }
+
+  .celadon-page-home[data-page-drag],
+  .celadon-page-detail[data-page-drag] {
+    visibility: visible;
+    transition: none;
+  }
+
+  .celadon-page-home[data-page-drag] {
+    transform: translateX(calc((var(--celadon-page-drag) - 1) * 25%));
+    filter: brightness(calc(0.5 + var(--celadon-page-drag) * 0.5));
+  }
+
+  .celadon-page-detail[data-page-drag] {
+    transform: translateX(calc(var(--celadon-page-drag) * 100%));
+  }
+
+  .celadon-page-home[data-page-pull],
+  .celadon-page-detail[data-page-pull] {
+    translate: 0 var(--celadon-page-pull);
+    transition-property: transform, filter, visibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .celadon-page-home,
+    .celadon-page-detail {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@internal/styles",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "bun run --bun tailwindcss -i ./src/index.css -o ./dist/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "catalog:",
+    "tailwindcss": "catalog:"
+  },
+  "version": "0.0.1"
+}

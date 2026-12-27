@@ -1,0 +1,17 @@
+{
+  "name": "@preview/vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "build": "bun --bun vite build --base=./",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "dependencies": {
+    "@celadon-ui/vue": "workspace:*",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "vite": "catalog:"
+  }
+}

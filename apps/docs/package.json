@@ -1,0 +1,16 @@
+{
+  "name": "@preview/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun assemble.ts && bun --bun vite",
+    "build": "bun assemble.ts && bun --bun vite build",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@preview/react": "workspace:*",
+    "@preview/solid": "workspace:*",
+    "@preview/vue": "workspace:*",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "types": [],
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "files": [],
+  "references": [
+    { "path": "packages/shared" },
+    { "path": "packages/react" },
+    { "path": "packages/solid" },
+    { "path": "packages/vue" },
+    { "path": "apps/react" },
+    { "path": "apps/solid" },
+    { "path": "apps/vue" },
+    { "path": "apps/docs" },
+    { "path": "tooling" }
+  ]
+}

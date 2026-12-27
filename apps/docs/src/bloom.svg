@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -70 680 600" fill="none">
+ <defs>
+  <linearGradient id="a" x1="0" y1=".2" x2=".98" y2=".82"><stop stop-color="#265cef"/><stop offset=".25" stop-color="#46abff"/><stop offset=".6" stop-color="#8ef7f2"/><stop offset=".9" stop-color="#ffffff" stop-opacity=".78"/><stop offset="1" stop-color="#5385ff"/></linearGradient>
+  <linearGradient id="b" x1=".06" y1=".34" x2=".79" y2=".77"><stop stop-color="#deb6ff"/><stop offset=".17" stop-color="#4072ef"/><stop offset=".4" stop-color="#1856df"/><stop offset=".65" stop-color="#4488ff"/><stop offset="1" stop-color="#b6eaff"/></linearGradient>
+  <linearGradient id="c" x1="0" y1=".1" x2=".7" y2=".8"><stop stop-color="#eafaff"/><stop offset=".27" stop-color="#a1ebff" stop-opacity=".65"/><stop offset=".55" stop-color="#379cfb" stop-opacity=".5"/><stop offset=".82" stop-color="#f0fffc"/><stop offset="1" stop-color="#a8ceff"/></linearGradient>
+  <filter id="h"><feGaussianBlur stdDeviation="23"/></filter>
+  <path id="loop" d="M100 314C46 113 451-112 534 97C600 260 187 535 100 314ZM168 296C213 404 533 177 464 110C409 55 136 218 168 296Z" fill-rule="evenodd"/>
+ </defs>
+ <g transform="translate(80 25) rotate(-9 305 210)">
+  <use href="#loop" transform="translate(0 49)" stroke="#075cdf" stroke-width="30" filter="url(#h)" opacity=".35"/>
+  <use href="#loop" transform="rotate(24 340 240)" fill="url(#a)"/>
+  <use href="#loop" transform="translate(3 44) rotate(-8 340 240)" fill="url(#b)"/>
+  <use href="#loop" transform="translate(0 14) rotate(-5 340 240)" fill="url(#a)" opacity=".85"/>
+  <use href="#loop" transform="rotate(-24 290 180)" fill="url(#c)" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M92 234C47 428 402 353 517 190C417 375 55 488 92 234Z" fill="url(#c)"/>
+ </g>
+</svg>

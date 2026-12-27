@@ -1,0 +1,103 @@
+.celadon-smooth,
+.celadon-dialog-content,
+.celadon-bottom-sheet-content,
+.celadon-dropdown-menu-content,
+.celadon-popover-content {
+  corner-shape: superellipse(1.55);
+}
+
+/* Iris GlassMaterial: filter the backdrop, never the text. A neutral mix
+   y = kx + b is contrast(k / (k + 2b)) brightness(k + 2b). Compensate
+   for the light scrim; popup luminosity preserves the backdrop's chroma
+   (approximate near gamut limits). The second layer is the clipped white
+   dodge output in light mode, or overlay's low branch in dark mode. */
+:where(:root, [data-theme="light"]) {
+  --celadon-dialog-mix: contrast(0.19) brightness(1.203);
+  --celadon-sheet-mix: contrast(0.145) brightness(1.582);
+  --celadon-popup-mix: contrast(0.293) brightness(1.365) saturate(2.5);
+  --celadon-dialog-blend: #ffffff50;
+  --celadon-sheet-blend: #ffffff37;
+  --celadon-popup-blend: #ffffffbf;
+  --celadon-glass-line: rgb(255 255 255 / 60%);
+  --celadon-glass-fade: rgb(255 255 255 / 40%);
+  --celadon-glass-depth: rgb(0 0 0 / 6%);
+}
+
+:where([data-theme="dark"]) {
+  --celadon-dialog-mix: contrast(0.468) brightness(0.963);
+  --celadon-sheet-mix: contrast(0.466) brightness(0.766);
+  --celadon-popup-mix: contrast(0.691) brightness(0.579) saturate(2.5);
+  --celadon-dialog-blend: rgb(0 0 0 / 47.4%);
+  --celadon-sheet-blend: rgb(0 0 0 / 61.9%);
+  --celadon-popup-blend: rgb(0 0 0 / 42.1%);
+  --celadon-glass-line: rgb(255 255 255 / 30%);
+  --celadon-glass-fade: rgb(255 255 255 / 8%);
+  --celadon-glass-depth: rgb(0 0 0 / 32%);
+}
+
+/* Window sigma: raw radius / 6 at 480 dpi, then / 3 to CSS px. */
+.celadon-dialog-content {
+  --celadon-glass-mix: var(--celadon-dialog-mix);
+  --celadon-glass-blur: 11.11px;
+  --celadon-glass-blend: var(--celadon-dialog-blend);
+}
+
+.celadon-bottom-sheet-content {
+  --celadon-glass-mix: var(--celadon-sheet-mix);
+  --celadon-glass-blur: 22.22px;
+  --celadon-glass-blend: var(--celadon-sheet-blend);
+}
+
+.celadon-dropdown-menu-content,
+.celadon-popover-content {
+  --celadon-glass-mix: var(--celadon-popup-mix);
+  --celadon-glass-blur: 8.89px;
+  --celadon-glass-blend: var(--celadon-popup-blend);
+}
+
+.celadon-glass,
+.celadon-dialog-content,
+.celadon-bottom-sheet-content,
+.celadon-dropdown-menu-content,
+.celadon-popover-content {
+  --celadon-glass-base: var(--celadon-glass-tint, var(--celadon-surface));
+  background-color: var(--celadon-glass-base);
+  box-shadow: 0 8px 32px var(--celadon-glass-depth);
+
+  @supports (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    --celadon-glass-filter: blur(var(--celadon-glass-blur, 25px))
+      var(--celadon-glass-mix, saturate(1.45));
+    -webkit-backdrop-filter: var(--celadon-glass-filter);
+    backdrop-filter: var(--celadon-glass-filter);
+    background-color: var(
+      --celadon-glass-blend,
+      color-mix(
+        in srgb,
+        var(--celadon-glass-base) var(--celadon-glass-opacity, 78%),
+        transparent
+      )
+    );
+    /* Inset layers stay pinned to the contour when the content scrolls. */
+    box-shadow:
+      inset 0 1px var(--celadon-glass-line),
+      inset 0 -1px var(--celadon-glass-fade),
+      inset 0 0 12px -3px var(--celadon-glass-fade),
+      0 0 0 1px var(--celadon-glass-depth),
+      0 6px 24px -4px var(--celadon-glass-depth);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    background-color: var(--celadon-glass-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  @media (forced-colors: active) {
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

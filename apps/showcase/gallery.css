@@ -1,0 +1,225 @@
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--celadon-page);
+  font:
+    400 16px/1.354 "PingFang SC",
+    system-ui,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.os-shell {
+  height: 100dvh;
+  margin: auto;
+  max-width: 600px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  color: var(--celadon-text);
+}
+.os-shell > section {
+  position: absolute;
+  inset: 0;
+  background: var(--celadon-page);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.os-content {
+  padding: 0 16px max(28px, env(safe-area-inset-bottom));
+}
+.os-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 52px;
+  display: flex;
+  padding: env(safe-area-inset-top) 16px 0;
+  align-items: center;
+  gap: 12px;
+  isolation: isolate;
+}
+.os-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -16px;
+  z-index: -1;
+  backdrop-filter: blur(16px) saturate(1.4);
+  background: color-mix(in srgb, var(--celadon-page) 75%, transparent);
+  mask-image: linear-gradient(black 70%, transparent);
+  pointer-events: none;
+}
+.os-bar button {
+  border: none;
+  height: 40px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--celadon-text);
+  background: color-mix(in srgb, var(--celadon-surface) 46%, transparent);
+  box-shadow:
+    inset 0 1px rgb(255 255 255/0.13),
+    0 2px 6px #00000008;
+  cursor: pointer;
+}
+[data-theme="dark"] .os-bar button {
+  background: linear-gradient(#202020, #1d1d1d 60%, #252525);
+  box-shadow:
+    inset 0 0 0 0.5px #ffffff1f,
+    0 4px 8px -3px #ffffff38;
+}
+.os-bar .os-theme {
+  margin-left: auto;
+  order: 2;
+}
+.os-bar svg {
+  stroke-width: 1.35;
+}
+.os-bar b {
+  font-size: 18px;
+  font-weight: 650;
+}
+.os-bar b,
+.os-bar::before,
+[data-collapsed] .os-title {
+  opacity: 0;
+}
+[data-collapsed] .os-bar b,
+[data-collapsed] .os-bar::before {
+  opacity: 1;
+}
+.os-title {
+  padding: 1px 0 19px;
+}
+.os-title h1,
+.os-title p,
+.os-shell h2 {
+  margin: 0;
+}
+.os-title h1 {
+  font:
+    600 32px/38px system-ui,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.os-title p {
+  font-size: 14px;
+  line-height: 19px;
+  margin-top: 8px;
+  color: var(--celadon-muted);
+}
+.os-shell h2 {
+  padding: 24px 16px 8px;
+  color: var(--celadon-muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+.os-content [data-toggle] {
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+.os-content li:has([data-toggle]) {
+  cursor: pointer;
+  padding-block: 5px;
+}
+.os-content li:has(small) {
+  min-height: 60px;
+  padding-block: 9px;
+}
+.os-content .celadon-list-item-icon {
+  color: var(--celadon-accent);
+}
+.os-content
+  .celadon-list-item:nth-child(-n + 2):has(
+    [data-toggle="plane"],
+    [data-toggle="sun"]
+  )
+  .celadon-list-item-icon {
+  color: #ffb020;
+}
+.os-content iframe {
+  display: block;
+  border: none;
+  width: 100%;
+  border-radius: 20px;
+  color-scheme: inherit;
+  background: var(--celadon-surface);
+}
+.os-switches {
+  display: flex;
+  gap: 20px;
+  margin-block: -10px -7px;
+}
+.os-content .celadon-list-item {
+  font-weight: 400;
+}
+.os-content li:has([data-toggle="net"]) {
+  min-height: 77.5px;
+}
+[data-theme="dark"] .os-elevated {
+  --celadon-card-surface: #2b2b2b;
+}
+.os-content .celadon-card:has(.os-range) {
+  padding-block: 8px;
+}
+.os-content .celadon-card:has(.os-range) {
+  min-height: 77.5px;
+}
+.os-content .celadon-card.os-stepped {
+  min-height: 95px;
+}
+.os-caption {
+  color: var(--celadon-muted);
+  font-size: 13px;
+  line-height: 17.84px;
+}
+.os-range:not(:has(svg)) {
+  min-height: 44px;
+}
+.os-hint,
+.os-range + output {
+  color: var(--celadon-muted);
+  font-size: 13px;
+  line-height: 17.84px;
+  margin: 12px 0;
+}
+.os-range + output {
+  display: block;
+  margin: -5px 0 0;
+}
+.os-range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.os-range svg:last-child {
+  opacity: 0.55;
+}
+.os-slider {
+  flex: 1;
+  min-width: 0;
+}
+.os-content .celadon-card {
+  padding-block: 8px 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .os-bar b,
+  .os-bar::before,
+  .os-title {
+    transition: opacity 0.16s;
+  }
+  .os-bar button {
+    transition: scale 0.24s cubic-bezier(0.25, 1.8, 0.5, 1);
+  }
+  .os-bar button:active {
+    scale: 0.91;
+  }
+}

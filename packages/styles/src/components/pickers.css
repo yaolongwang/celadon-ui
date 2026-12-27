@@ -1,0 +1,162 @@
+.celadon-message-input,
+.celadon-message-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+.celadon-message-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+}
+.celadon-message-compose {
+  flex: 1;
+}
+.celadon-message-compose > textarea {
+  field-sizing: content;
+  appearance: none;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 140px;
+  margin: 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 22px;
+  resize: none;
+  overflow-y: auto;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--celadon-text);
+  caret-color: var(--celadon-accent);
+  background: color-mix(in srgb, var(--celadon-surface) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 48%),
+    inset 0 -1px var(--celadon-divider);
+  &::placeholder {
+    color: color-mix(in srgb, var(--celadon-text) 30%, transparent);
+    opacity: 1;
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+.celadon-message-send {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  color: white;
+  background: var(--celadon-accent);
+  cursor: pointer;
+  touch-action: manipulation;
+  &::before {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: auto;
+    content: "";
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V3M4 11l8-8 8 8'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  &:active {
+    scale: 0.92;
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+.celadon-number-picker {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 135px;
+  overflow: hidden;
+  vertical-align: middle;
+  border-radius: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  font-family: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  &:active {
+    cursor: grabbing;
+  }
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+    touch-action: auto;
+  }
+}
+.celadon-number-picker > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--celadon-text) 35%, transparent);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(50% - 24px),
+    0 calc(50% - 24px),
+    0 calc(50% + 24px),
+    100% calc(50% + 24px),
+    100% 100%,
+    0 100%
+  );
+  &:nth-child(2) {
+    clip-path: inset(calc(50% - 24px) 0);
+    font-size: 20px;
+    color: var(--celadon-text);
+  }
+}
+.celadon-number-picker > span > span {
+  display: block;
+  white-space: pre;
+  line-height: 45px;
+  transform: translateY(calc(-45px + var(--celadon-picker-offset, 0px)));
+}
+.celadon-number-picker:focus-visible,
+.celadon-message-send:focus-visible,
+.celadon-message-compose > textarea:focus-visible {
+  outline: 2px solid var(--celadon-focus);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .celadon-number-picker[data-snapping] > span > span {
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .celadon-message-send {
+    transition:
+      scale 140ms,
+      opacity 140ms;
+    @starting-style {
+      scale: 0.55;
+      opacity: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .celadon-message-compose > textarea,
+  .celadon-message-send {
+    border: 1px solid ButtonText;
+  }
+  .celadon-message-send::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  .celadon-number-picker > span:first-child {
+    color: GrayText;
+  }
+}

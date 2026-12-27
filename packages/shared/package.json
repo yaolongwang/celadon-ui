@@ -1,0 +1,19 @@
+{
+  "name": "@internal/shared",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "bun --bun tsc -p tsconfig.json",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "private": true,
+  "version": "0.0.1"
+}

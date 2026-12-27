@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Celadon UI，受 ColorOS 17 启发的 React、Solid 与 Vue 组件库。"
+    />
+    <title>Celadon UI</title>
+  </head>
+  <body>
+    <header>
+      <button
+        id="menu"
+        class="icon"
+        aria-label="组件目录"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <a class="brand" href="#home"
+        ><svg viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="mint" x2=".6" y2="1">
+              <stop stop-color="#68dfff" />
+              <stop offset=".6" stop-color="#087fff" />
+              <stop offset="1" stop-color="#284dea" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="none"
+            stroke="url(#mint)"
+            stroke-width="9"
+            stroke-linecap="round"
+            d="M30.5 11A14 14 0 1 0 30.5 29"
+          />
+          <circle cx="21" cy="20" r="4.8" fill="#4fcde5" /></svg
+        >Celadon UI</a
+      >
+      <div class="tools">
+        <select aria-label="前端框架">
+          <option value="react">React</option>
+          <option value="solid">Solid</option>
+          <option value="vue">Vue</option></select
+        ><button id="theme" class="icon" aria-label="切换深浅模式">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 21 13.1Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <label class="search"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="7" />
+            <path d="m16 16 5 5" /></svg
+          ><input
+            type="search"
+            aria-label="搜索组件"
+            placeholder="搜索组件"
+          /><kbd>/</kbd></label
+        >
+        <nav></nav>
+      </aside>
+      <main></main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

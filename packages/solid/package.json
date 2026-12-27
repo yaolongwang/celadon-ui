@@ -1,0 +1,37 @@
+{
+  "name": "@celadon-ui/solid",
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "solid": "./dist/index.js",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "bun --bun tsc -p tsconfig.json && bun ../../tooling/inline.ts",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/solid": "catalog:"
+  },
+  "devDependencies": {
+    "@internal/shared": "workspace:*",
+    "@internal/styles": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "solid-js": "catalog:"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "catalog:",
+    "solid-js": "catalog:"
+  }
+}

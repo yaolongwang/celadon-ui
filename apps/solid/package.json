@@ -1,0 +1,19 @@
+{
+  "name": "@preview/solid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "build": "bun --bun vite build --base=./",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "dependencies": {
+    "@celadon-ui/solid": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "solid-js": "catalog:"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "catalog:",
+    "vite": "catalog:"
+  }
+}

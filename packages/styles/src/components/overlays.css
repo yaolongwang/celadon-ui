@@ -1,0 +1,434 @@
+:where(:root, [data-theme="light"]) {
+  --celadon-overlay-mask: rgb(0 0 0 / 40%);
+  --celadon-overlay-secondary: rgb(0 0 0 / 24%);
+  --celadon-overlay-description: rgb(0 0 0 / 68%);
+  --celadon-overlay-danger: #ae1620;
+}
+
+:where([data-theme="dark"]) {
+  --celadon-overlay-mask: rgb(0 0 0 / 60%);
+  --celadon-overlay-secondary: rgb(255 255 255 / 25%);
+  --celadon-overlay-description: rgb(255 255 255 / 76%);
+  --celadon-overlay-danger: #ff999c;
+}
+
+.celadon-bottom-sheet-trigger,
+.celadon-bottom-sheet-close,
+.celadon-dropdown-menu-trigger,
+.celadon-dialog-trigger,
+.celadon-popover-trigger,
+.celadon-tooltip-trigger,
+.celadon-dialog-close,
+.celadon-popover-close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 550;
+  line-height: 1.375;
+  color: var(--celadon-text);
+  background: var(--celadon-fill);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--celadon-focus);
+    outline-offset: 3px;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      scale 260ms cubic-bezier(0.2, 0.9, 0.2, 1.2),
+      filter 160ms;
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    filter: brightness(0.92);
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.965;
+    }
+  }
+}
+
+.celadon-dialog-backdrop,
+.celadon-bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--celadon-overlay-mask);
+}
+
+.celadon-dialog-content,
+.celadon-dropdown-menu-content,
+.celadon-popover-content,
+.celadon-tooltip-content {
+  position: fixed;
+}
+
+.celadon-dialog-content,
+.celadon-bottom-sheet-content,
+.celadon-dropdown-menu-content,
+.celadon-popover-content,
+.celadon-tooltip-content {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--celadon-text);
+
+  &:focus-visible {
+    outline: 2px solid var(--celadon-focus);
+    outline-offset: -3px;
+  }
+}
+
+.celadon-dialog-content {
+  inset: 0;
+  margin: auto;
+  width: min(360px, 100% - 32px);
+  height: fit-content;
+  max-height: min(600px, var(--visual-viewport-height, 100dvh) - 48px);
+  padding: 24px 24px 16px;
+  border-radius: 45px;
+  text-align: center;
+
+  @media (max-width: 640px) {
+    --celadon-dialog-gap: max(16px, env(safe-area-inset-bottom));
+    inset: auto 0 calc(var(--celadon-dialog-gap) + var(--keyboard-inset, 0px));
+    max-height: min(
+      600px,
+      var(--visual-viewport-height, 100dvh) - 16px - env(safe-area-inset-top) -
+        var(--celadon-dialog-gap)
+    );
+  }
+}
+
+.celadon-bottom-sheet-content {
+  width: min(540px, 100%);
+  margin-inline: auto;
+  max-height: min(
+    800px,
+    var(--available-height, 100dvh) - max(40px, env(safe-area-inset-top))
+  );
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  border-radius: 45px 45px 0 0;
+}
+
+.celadon-bottom-sheet-handle {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  width: 88px;
+  height: 32px;
+  margin: -16px auto -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--celadon-text);
+  cursor: grab;
+
+  &::before {
+    content: "";
+    width: 36px;
+    height: 4px;
+    border-radius: 16px;
+    background: currentColor;
+    opacity: 0.25;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        width 180ms,
+        height 180ms;
+    }
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+  &:active::before {
+    width: 70px;
+    height: 20px;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--celadon-focus);
+    outline-offset: -3px;
+    border-radius: 20px;
+  }
+}
+
+.celadon-dropdown-menu-content,
+.celadon-popover-content,
+.celadon-tooltip-content {
+  max-width: min(calc(100vw - 24px), var(--available-width, 100vw));
+  max-height: min(calc(100dvh - 24px), var(--available-height, 100dvh));
+  transform-origin: var(--transform-origin, center);
+}
+
+.celadon-popover-content {
+  width: 288px;
+  padding: 18px;
+  border-radius: 28px;
+}
+
+.celadon-dropdown-menu-content {
+  --celadon-menu-width: min(256px, 100vw - 32px, var(--available-width, 100vw));
+  width: max-content;
+  min-width: min(168px, var(--celadon-menu-width));
+  max-width: var(--celadon-menu-width);
+  padding: 8px;
+  border-radius: 28px;
+}
+
+.celadon-dropdown-menu-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 22px;
+  cursor: pointer;
+  user-select: none;
+
+  &[data-destructive] {
+    color: var(--celadon-overlay-danger);
+  }
+  &:not([data-destructive]) + &[data-destructive] {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 12px auto;
+      height: 1px;
+      background: var(--celadon-divider);
+    }
+  }
+  & > svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  &[data-disabled] {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  &:is([data-highlighted], :active):not([data-disabled]) {
+    background: color-mix(in srgb, var(--celadon-text) 9%, transparent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--celadon-focus);
+    outline-offset: -2px;
+  }
+  @media (forced-colors: active) {
+    &[data-highlighted] {
+      outline: 2px solid Highlight;
+    }
+    &[data-disabled] {
+      opacity: 1;
+      color: GrayText;
+    }
+  }
+}
+
+.celadon-tooltip-content {
+  width: max-content;
+  max-width: min(260px, calc(100vw - 24px), var(--available-width, 100vw));
+  padding: 8px 13px;
+  border-radius: 15px;
+  font-size: 13px;
+  color: var(--celadon-surface);
+  background: color-mix(in srgb, var(--celadon-text) 92%, transparent);
+}
+
+.celadon-dialog-title,
+.celadon-bottom-sheet-title,
+.celadon-popover-title {
+  margin: 0;
+  color: var(--celadon-text);
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 24px;
+}
+
+.celadon-bottom-sheet-title {
+  text-align: center;
+  padding-block: 14px;
+}
+
+.celadon-popover-title {
+  font-size: 16px;
+}
+
+.celadon-dialog-description,
+.celadon-bottom-sheet-description,
+.celadon-popover-description {
+  margin: 6px 0 0;
+  color: var(--celadon-overlay-description);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.celadon-dialog-description {
+  width: fit-content;
+  margin-inline: auto;
+  text-align: start;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.celadon-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px -8px 0;
+}
+
+.celadon-dialog-close,
+.celadon-bottom-sheet-close {
+  width: 100%;
+  margin-top: 20px;
+  padding-inline: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  background: var(--celadon-action);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 24%);
+}
+
+.celadon-dialog-content > .celadon-dialog-close {
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+}
+
+.celadon-dialog-footer > .celadon-dialog-close {
+  flex: 1 0 0;
+  min-width: min(100%, 7em);
+  width: auto;
+  margin: 0;
+
+  &:not(:only-child) {
+    color: var(--celadon-text);
+    background: var(--celadon-overlay-secondary);
+    box-shadow:
+      inset 0 1px 2px rgb(0 0 0 / 10%),
+      inset 0 -2px 2px var(--celadon-glass-fade);
+  }
+}
+
+.celadon-popover-close {
+  margin-top: 16px;
+  color: var(--celadon-focus);
+  background: color-mix(
+    in srgb,
+    var(--celadon-accent) 10%,
+    var(--celadon-surface)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celadon-dialog-backdrop,
+  .celadon-dialog-content,
+  .celadon-dropdown-menu-content,
+  .celadon-popover-content,
+  .celadon-tooltip-content {
+    transition:
+      opacity 180ms,
+      transform 360ms cubic-bezier(0.18, 0.88, 0.24, 1);
+    &[data-ending-style] {
+      transition-duration: 140ms;
+    }
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+  }
+
+  .celadon-dialog-content:is([data-starting-style], [data-ending-style]) {
+    transform: scale(0.95);
+    @media (max-width: 640px) {
+      transform: translateY(calc(100% + var(--celadon-dialog-gap)));
+    }
+  }
+
+  .celadon-dropdown-menu-content {
+    /* COUI ListPopup: scale (0.4s, 0.8) sampled every 25ms; opacity and
+       exit are critically damped. Keep the SDK's measured pivot. */
+    transition:
+      opacity 320ms
+        linear(
+          0,
+          0.054,
+          0.172,
+          0.307,
+          0.439,
+          0.555,
+          0.654,
+          0.734,
+          0.798,
+          0.848,
+          0.886,
+          0.915,
+          0.937,
+          0.954,
+          0.966,
+          0.975,
+          0.982,
+          0.987,
+          0.991,
+          0.993,
+          1
+        ),
+      transform 500ms
+        linear(
+          0,
+          0.062,
+          0.202,
+          0.366,
+          0.526,
+          0.664,
+          0.776,
+          0.861,
+          0.922,
+          0.964,
+          0.99,
+          1.005,
+          1.012,
+          1.015,
+          1.015,
+          1.013,
+          1.011,
+          1.008,
+          1.006,
+          1.004,
+          1
+        );
+    &:is([data-starting-style], [data-ending-style]) {
+      transform: scale(0.01);
+    }
+    &[data-ending-style] {
+      transition-duration: 260ms, 240ms;
+      transition-timing-function: cubic-bezier(0.2, 0.65, 0.25, 1);
+    }
+  }
+
+  .celadon-popover-content:is([data-starting-style], [data-ending-style]),
+  .celadon-tooltip-content:is([data-starting-style], [data-ending-style]) {
+    transform: scale(0.93);
+  }
+}

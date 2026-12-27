@@ -1,0 +1,489 @@
+.celadon-search-bar {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--celadon-text);
+  --celadon-split: cubic-bezier(.21,.76,.29,1.09);
+}
+
+.celadon-search-field,
+.celadon-search-cancel {
+  height: 40px;
+  border-radius: 999px;
+  background: var(--celadon-fill);
+  box-shadow:
+    inset 0 1px color-mix(in srgb, currentColor 10%, transparent),
+    inset 0 -1px color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.celadon-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  &:has(input:focus-visible) {
+    outline: 1px solid color-mix(in srgb, var(--celadon-focus) 50%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+.celadon-search-field::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 12px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  background: var(--celadon-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='8.4' cy='8.4' r='6.6'/%3E%3Cpath d='M13.3 13.3 18 18' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.celadon-search-field input {
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  outline: none;
+  border: 0;
+  padding: 0;
+  padding-inline: 40px 12px;
+  color: inherit;
+  caret-color: var(--celadon-accent);
+  font: inherit;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  &::placeholder {
+    color: var(--celadon-muted);
+    opacity: 1;
+  }
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.celadon-search-clear,
+.celadon-search-cancel,
+.celadon-radio-group-item {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.celadon-search-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-inline: -8px 4px;
+  background: transparent;
+  border-radius: 50%;
+  &::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background:
+      linear-gradient(
+          45deg,
+          transparent 43%,
+          var(--celadon-surface) 44% 56%,
+          transparent 57%
+        )
+        center / 9px 9px no-repeat,
+      linear-gradient(
+          -45deg,
+          transparent 43%,
+          var(--celadon-surface) 44% 56%,
+          transparent 57%
+        )
+        center / 9px 9px no-repeat,
+      color-mix(in srgb, currentColor 35%, transparent);
+  }
+  &:active {
+    background: var(--celadon-divider);
+  }
+}
+
+.celadon-search-clear:disabled,
+.celadon-search-field
+  input:is(:placeholder-shown, :read-only)
+  + .celadon-search-clear {
+  display: none;
+}
+
+.celadon-search-cancel {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 60px;
+  font-size: 14px;
+  font-weight: 500;
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.5;
+  pointer-events: none;
+}
+
+.celadon-search-bar:focus-within:has(input:read-write) {
+  & .celadon-search-field {
+    margin-inline-end: 72px;
+  }
+  & .celadon-search-cancel {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+    pointer-events: auto;
+    &:active {
+      background: color-mix(in srgb, var(--celadon-fill), currentColor 7%);
+    }
+  }
+}
+
+.celadon-radio-group {
+  display: grid;
+  justify-items: start;
+  color: var(--celadon-text);
+}
+.celadon-radio-group-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  gap: 8px;
+  text-align: start;
+  background: transparent;
+  user-select: none;
+}
+.celadon-radio-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.3px
+    color-mix(in srgb, currentColor 27%, transparent);
+  &::before,
+  &::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--celadon-accent);
+    opacity: 0;
+  }
+  &::after {
+    width: 12px;
+    height: 12px;
+    background: white;
+    scale: 0;
+  }
+}
+.celadon-radio-group-item[aria-checked="true"] .celadon-radio-mark {
+  box-shadow: inset 0 0 0 1.3px transparent;
+  &::before,
+  &::after {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.celadon-radio-group-item:active:not(
+    :disabled,
+    [aria-disabled="true"],
+    [data-readonly]
+  )
+  .celadon-radio-mark {
+  outline: 7px solid var(--celadon-divider);
+  background: var(--celadon-divider);
+}
+
+.celadon-music-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.celadon-music-time {
+  color: color-mix(in srgb, var(--celadon-text) 62%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  direction: ltr;
+}
+.celadon-music-control {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  cursor: pointer;
+  container-type: inline-size;
+  &[data-readonly] {
+    cursor: default;
+  }
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+.celadon-music-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--celadon-text) 16%, transparent);
+  &[data-dragging] {
+    height: 6px;
+  }
+}
+.celadon-music-fill {
+  border-radius: inherit;
+  background: var(--celadon-accent);
+  pointer-events: none;
+}
+.celadon-music-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.celadon-music-fill::after,
+.celadon-music-light {
+  position: absolute;
+  inset-inline-end: 0;
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+.celadon-music-fill::after {
+  content: "";
+  inset-block: 0;
+  width: min(100%, 20cqw);
+  border-radius: inherit;
+  background: linear-gradient(to right, transparent, white);
+  opacity: 0;
+}
+.celadon-music-light {
+  width: 110px;
+  height: 90px;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0;
+  color: var(--celadon-accent);
+  --celadon-beam: color-mix(in srgb,currentColor 38%, transparent);
+  /* A virtual apex beyond the head keeps the cone round even at the tip. */
+  background: conic-gradient(
+    at calc(100% + 10px) 50%,
+    transparent 240deg,
+    var(--celadon-beam) 259deg,
+    currentColor 270deg,
+    var(--celadon-beam) 281deg,
+    transparent 300deg
+  );
+  mask: linear-gradient(
+    to left,
+    transparent,
+    black 5px,
+    rgb(0 0 0 / 62%) 22px,
+    rgb(0 0 0 / 20%) 57px,
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+.celadon-music-progress[data-playing]:not([data-disabled])
+  .celadon-music-light {
+  /* Normalize UI SDK percentages without requiring CSS unit division. */
+  --celadon-room: clamp(0, tan(atan2(var(--slider-indicator-size), 20%)), 1);
+  opacity: calc(
+    var(--celadon-room) * var(--celadon-room) * (3 - 2 * var(--celadon-room))
+  );
+}
+.celadon-music-progress:is([data-playing], [data-scrubbing]):not(
+    [data-disabled]
+  )
+  .celadon-music-fill::after {
+  opacity: 1;
+}
+.celadon-music-progress[data-scrubbing] {
+  & .celadon-music-light {
+    width: 38px;
+    height: 18px;
+    background: linear-gradient(
+      transparent,
+      var(--celadon-beam) 30%,
+      currentColor 50%,
+      var(--celadon-beam) 70%,
+      transparent
+    );
+    mask: linear-gradient(to left, transparent, black 5px, transparent);
+  }
+  & .celadon-music-fill::after {
+    width: min(100%, 10cqw);
+  }
+}
+
+.celadon-search-clear:focus-visible,
+.celadon-search-cancel:focus-visible,
+.celadon-radio-group-item:focus-visible,
+.celadon-music-thumb:has(:focus-visible) {
+  outline: 2px solid var(--celadon-focus);
+  outline-offset: 3px;
+}
+.celadon-search-bar:has(input:disabled),
+.celadon-radio-group-item:is(:disabled, [aria-disabled="true"]),
+.celadon-music-progress[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celadon-search-field {
+    transition: margin-inline-end 480ms var(--celadon-split);
+    /* Stretch a concave bridge between the two capsules, then pinch it off. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: calc(100% - 16px);
+      width: 0;
+      height: 36px;
+      background: inherit;
+      mask:
+        radial-gradient(ellipse 50% 31% at 50% 0, transparent 94%, black 100%),
+        radial-gradient(
+          ellipse 50% 31% at 50% 100%,
+          transparent 94%,
+          black 100%
+        );
+      mask-composite: intersect;
+      pointer-events: none;
+      transition:
+        width 170ms ease-in 35ms,
+        scale 120ms ease-out 50ms;
+    }
+  }
+  .celadon-search-cancel {
+    transition:
+      opacity 120ms,
+      scale 420ms var(--celadon-split),
+      visibility 0s 140ms;
+  }
+  .celadon-search-bar:focus-within:has(input:read-write) {
+    & .celadon-search-field::after {
+      width: 44px;
+      scale: 1 0;
+      transition:
+        width 150ms ease-out,
+        scale 140ms ease-in 100ms;
+    }
+    & .celadon-search-cancel {
+      transition:
+        opacity 150ms,
+        scale 480ms var(--celadon-split);
+      &:active {
+        scale: 0.92;
+      }
+    }
+  }
+  .celadon-radio-group-item:not(:disabled, [aria-disabled="true"])
+    .celadon-radio-mark {
+    --celadon-toggle: cubic-bezier(.33,0,.67,1);
+    transition:
+      box-shadow 267ms var(--celadon-toggle),
+      scale 150ms var(--celadon-toggle) 150ms,
+      transform 150ms var(--celadon-toggle);
+    &::before,
+    &::after {
+      transition:
+        opacity 200ms var(--celadon-toggle),
+        scale 267ms var(--celadon-toggle);
+    }
+  }
+  .celadon-radio-group-item[aria-checked="true"]:not(
+      :disabled,
+      [aria-disabled="true"]
+    )
+    .celadon-radio-mark {
+    --celadon-toggle: cubic-bezier(.3,0,.1,1);
+    /* Stagger reciprocal scales for a pulse in either direction, never on mount. */
+    scale: 1.08;
+    transform: scale(0.925926);
+    transition:
+      box-shadow 300ms var(--celadon-toggle),
+      scale 150ms var(--celadon-toggle),
+      transform 150ms var(--celadon-toggle) 150ms;
+    &::before,
+    &::after {
+      transition-duration: 300ms;
+    }
+  }
+  .celadon-music-time,
+  .celadon-music-track {
+    translate: var(--celadon-pull, 0 0);
+    transition:
+      translate 420ms cubic-bezier(0.2, 1.54, 0.4, 1),
+      height 320ms ease-out;
+  }
+  .celadon-music-progress[data-scrubbing]
+    :is(.celadon-music-track, .celadon-music-time) {
+    transition:
+      translate 90ms ease-out,
+      height 320ms ease-out;
+  }
+  .celadon-music-fill {
+    transition: width 260ms cubic-bezier(0.19, 0.69, 0.28, 1);
+  }
+  .celadon-music-fill[data-dragging] {
+    transition-duration: 80ms;
+  }
+  .celadon-music-light,
+  .celadon-music-fill::after {
+    transition:
+      width 220ms ease-out,
+      height 220ms ease-out,
+      opacity 380ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .celadon-search-field,
+  .celadon-search-cancel {
+    outline: 1px solid FieldText;
+  }
+  .celadon-radio-mark,
+  .celadon-music-track,
+  .celadon-search-clear::before,
+  .celadon-search-field::before {
+    forced-color-adjust: none;
+  }
+  .celadon-radio-mark {
+    outline: 1px solid ButtonText;
+  }
+  .celadon-radio-mark::before,
+  .celadon-music-fill {
+    background: Highlight;
+  }
+  .celadon-radio-mark::after {
+    background: HighlightText;
+  }
+  .celadon-music-track {
+    background: GrayText;
+  }
+  .celadon-music-light,
+  .celadon-music-fill::after {
+    display: none;
+  }
+}

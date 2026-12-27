@@ -1,0 +1,29 @@
+{
+  "name": "ui-workspace",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @preview/docs run dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm pipeline typecheck --full && bun check --no-script -p tooling",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "test": "bun test tests",
+    "test:browser": "bun tests/preview.ts",
+    "versions:sync": "bun tooling/versions.ts --write",
+    "registry": "bun tooling/registry/build.ts",
+    "verify": "bun tooling/versions.ts && bun run format:check && bun run lint && pnpm pipeline --full && bun check --no-script -p tooling && bun run test && bun run test:browser"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@types/bun": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "bun": ">=1.5.0",
+    "pnpm": ">=12.19.0"
+  },
+  "private": true
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@celadon-ui/vue",
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "bun --bun tsc -p tsconfig.json && bun ../../tooling/inline.ts",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/vue": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@internal/shared": "workspace:*",
+    "@internal/styles": "workspace:*",
+    "vue": "catalog:"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

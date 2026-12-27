@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+/tmp/
+/local/
+.env.local
+.env.*.local
+*.tgz
+.vite/

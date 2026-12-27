@@ -1,0 +1,36 @@
+/* Scope theme values without changing native controls on the host page. */
+:where(:root, [data-theme="light"]) {
+  --celadon-surface: #fff;
+  --celadon-card-surface: #fff;
+  --celadon-text: #000000e6;
+  --celadon-muted: #0000008a;
+  --celadon-hint: #00000042;
+  --celadon-destructive: #db382c;
+  --celadon-page: #f0f1f2;
+  --celadon-fill: #e6e6ea;
+  --celadon-divider: #0000001f;
+  --celadon-action: #006ddd;
+  --celadon-secondary: #e8e8ec;
+  --celadon-secondary-text: var(--celadon-text);
+  --celadon-focus: #006ddd;
+  --celadon-track: #00000029;
+  --celadon-accent: #0080ff;
+}
+
+:where([data-theme="dark"]) {
+  --celadon-surface: #1a1a1a;
+  --celadon-card-surface: #ffffff1a;
+  --celadon-text: #ffffffe6;
+  --celadon-muted: #ffffff8a;
+  --celadon-hint: #ffffff4d;
+  --celadon-destructive: #ff6c61;
+  --celadon-page: #000;
+  --celadon-fill: #1f1f1f;
+  --celadon-divider: #ffffff33;
+  --celadon-action: #0869cd;
+  --celadon-secondary: #303030;
+  --celadon-secondary-text: var(--celadon-text);
+  --celadon-focus: #5c9dff;
+  --celadon-track: #ffffff40;
+  --celadon-accent: #1a8cff;
+}

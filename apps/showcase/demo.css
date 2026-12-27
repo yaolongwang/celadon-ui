@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  color: var(--celadon-text);
+  font:
+    400 16px/1.45 system-ui,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+main {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 16px;
+  margin: auto;
+  width: min(100%, 392px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+main[data-demo="button"] {
+  width: 100%;
+}
+main[data-demo="floating-toolbar"] {
+  padding-inline: clamp(4px, (100vw - 336px) / 2, 16px);
+}
+.demo-row,
+.demo-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+main[data-demo="button"] .demo-row > .celadon-button {
+  min-width: min(132px, 29%);
+}
+.demo-scroll {
+  height: 264px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.demo-summary,
+main[data-demo="bottom-navigation"] .celadon-tabs-content {
+  color: var(--celadon-muted);
+  text-align: center;
+  font-size: 14px;
+}
+main[data-demo="bottom-navigation"] .celadon-tabs-content {
+  margin-block: 0 20px;
+}
+main[data-demo="message-input"] .demo-summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 3em;
+  overflow-y: auto;
+}
+.demo-music {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: #2a204c;
+  --celadon-text: #fff;
+  --celadon-accent: #bda1ff;
+}
+.demo-form output {
+  width: 100%;
+  text-align: center;
+  min-height: 1.45em;
+}
+.demo-form .celadon-button {
+  min-width: min(132px, 45%);
+}
+.demo-stack {
+  display: grid;
+  gap: 8px;
+}
+.demo-stack small {
+  color: var(--celadon-muted);
+}

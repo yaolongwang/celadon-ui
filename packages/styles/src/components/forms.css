@@ -1,0 +1,379 @@
+:where(:root, [data-theme="light"]) {
+  --celadon-form-tertiary: rgb(0 0 0 / 30%);
+  --celadon-field: #e6e6ea;
+  --celadon-field-error: #ff2b20;
+  --celadon-slider-empty: rgb(0 0 0 / 12%);
+  --celadon-slider-mark: rgb(0 0 0 / 25%);
+  --celadon-slider-shadow: rgb(0 0 0 / 10%);
+}
+
+:where([data-theme="dark"]) {
+  --celadon-form-tertiary: rgb(255 255 255 / 32%);
+  --celadon-field: #1f1f1f;
+  --celadon-field-error: #ff6961;
+  --celadon-slider-empty: rgb(255 255 255 / 20%);
+  --celadon-slider-mark: rgb(255 255 255 / 30%);
+  --celadon-slider-shadow: rgb(0 0 0 / 25%);
+}
+
+.celadon-input,
+.celadon-textarea {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--celadon-field);
+  color: var(--celadon-text);
+  caret-color: var(--celadon-accent);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: inset 0 0 0 1.5px transparent;
+
+  &::placeholder {
+    color: var(--celadon-form-tertiary);
+    opacity: 1;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px var(--celadon-accent);
+  }
+
+  &[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 1.5px var(--celadon-field-error);
+  }
+}
+
+.celadon-textarea {
+  resize: vertical;
+}
+
+.celadon-checkbox {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--celadon-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.celadon-checkbox-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  color: white;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: -8px;
+    border-radius: 50%;
+    background: var(--celadon-divider);
+    opacity: 0;
+  }
+
+  &::after {
+    inset: 3px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1.67px var(--celadon-form-tertiary);
+  }
+}
+
+.celadon-checkbox:active:not(:disabled, [data-disabled], [data-readonly])
+  .celadon-checkbox-box::before {
+  opacity: 1;
+}
+
+.celadon-checkbox-mark {
+  display: grid;
+  z-index: 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-width: 1.33;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.celadon-checkbox[aria-checked="true"] {
+  & .celadon-checkbox-box::after {
+    box-shadow: inset 0 0 0 1.67px var(--celadon-accent);
+    background: var(--celadon-accent);
+  }
+
+  & .celadon-checkbox-mark {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.celadon-slider {
+  box-sizing: border-box;
+  overflow: clip;
+  width: 100%;
+  min-width: 44px;
+  padding-inline: 14px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.celadon-slider-control {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+
+  /* Include the rounded ends in the hit area without changing SDK travel. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -14px;
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+.celadon-slider-track {
+  width: 100%;
+  height: 20px;
+  border-radius: 999px;
+  isolation: isolate;
+  container-type: inline-size;
+  clip-path: inset(0 -10px round 10px);
+}
+
+.celadon-slider-track::before,
+.celadon-slider-indicator::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.celadon-slider-track::before {
+  z-index: -1;
+  background-color: var(--celadon-slider-empty);
+  color: var(--celadon-slider-mark);
+}
+
+.celadon-slider-indicator {
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.celadon-slider-indicator::before {
+  inset-inline-end: calc(-10px - var(--celadon-slider-shift, 0px));
+  background-color: var(--celadon-accent);
+  color: white;
+}
+
+/* One repeat per interval; keep the pattern anchored to the start as the fill moves. */
+.celadon-slider-track[data-ticks] {
+  &::before,
+  & .celadon-slider-indicator::before {
+    background-image: radial-gradient(
+      circle,
+      currentColor 2.75px,
+      transparent 3.25px
+    );
+    background-size: calc(100cqw / var(--celadon-steps)) 100%;
+    background-position: calc(10px - 50cqw / var(--celadon-steps)) 0;
+    background-repeat: repeat-x;
+  }
+  &:dir(rtl) .celadon-slider-indicator::before {
+    background-position: right calc(10px - 50cqw / var(--celadon-steps)) top;
+  }
+}
+
+.celadon-slider-indicator::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(-160px - var(--celadon-slider-shift, 0px));
+  width: 320px;
+  background: radial-gradient(
+    circle 160px,
+    #595959,
+    #595959ce 25%,
+    #5959596e 50%,
+    #59595921 78%,
+    transparent
+  );
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+}
+
+.celadon-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 2px var(--celadon-slider-shadow);
+  transform: translateX(var(--celadon-slider-shift, 0px))
+    scale(var(--celadon-dot-scale, 1));
+  &:dir(rtl) {
+    transform: translateX(calc(-1 * var(--celadon-slider-shift, 0px)))
+      scale(var(--celadon-dot-scale, 1));
+  }
+}
+
+.celadon-slider-control:is(:active, [data-dragging]):not(
+    [data-readonly],
+    [data-disabled]
+  ) {
+  & .celadon-slider-indicator::after {
+    opacity: 1;
+  }
+  & .celadon-slider-thumb {
+    --celadon-dot-scale: 1.33333;
+  }
+}
+
+.celadon-checkbox:focus-visible {
+  outline: 2px solid var(--celadon-focus);
+  outline-offset: 3px;
+}
+
+.celadon-slider-control:has(:focus-visible):not([data-dragging])::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 10px) -10px;
+  border-radius: 16px;
+  outline: 2px solid var(--celadon-focus);
+  outline-offset: 2px;
+  pointer-events: none;
+}
+
+.celadon-input:disabled,
+.celadon-textarea:disabled,
+.celadon-checkbox:is(:disabled, [aria-disabled="true"]),
+.celadon-slider[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celadon-input,
+  .celadon-textarea {
+    transition: box-shadow 160ms ease-out;
+  }
+
+  .celadon-checkbox-box::after {
+    transition:
+      box-shadow 250ms cubic-bezier(0.3, 0, 0.1, 1),
+      background-color 200ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  .celadon-checkbox-box::before {
+    transition: opacity 150ms ease-out;
+  }
+  .celadon-checkbox-mark {
+    transition:
+      stroke-dashoffset 320ms cubic-bezier(0.3, 0, 0.1, 1),
+      opacity 150ms ease-out;
+  }
+
+  .celadon-slider-thumb {
+    transition: transform 360ms cubic-bezier(0.25, 0, 0.15, 1);
+  }
+  .celadon-slider-indicator::after {
+    transition: opacity 350ms ease-out;
+  }
+  .celadon-slider-control:is(:active, [data-dragging]) {
+    & .celadon-slider-thumb {
+      transition-duration: 230ms;
+    }
+    & .celadon-slider-indicator::after {
+      transition-duration: 100ms;
+    }
+  }
+
+  .celadon-slider-track[data-ticks] {
+    --celadon-snap: 160ms cubic-bezier(.37,.04,.63,1);
+    &[data-dragging] {
+      --celadon-snap: 90ms ease-out;
+    }
+    & .celadon-slider-thumb {
+      transition:
+        inset-inline-start var(--celadon-snap),
+        inset-inline-end var(--celadon-snap),
+        transform var(--celadon-snap);
+    }
+    & .celadon-slider-indicator {
+      transition: width var(--celadon-snap);
+    }
+    & .celadon-slider-indicator::before {
+      transition: inset-inline-end var(--celadon-snap);
+    }
+    & .celadon-slider-indicator::after {
+      transition:
+        inset-inline-end var(--celadon-snap),
+        opacity 350ms ease-out;
+    }
+    &[data-dragging] .celadon-slider-indicator::after {
+      transition-duration: 90ms, 100ms;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .celadon-input,
+  .celadon-textarea {
+    border: 1px solid FieldText;
+    &:focus {
+      outline: 2px solid Highlight;
+    }
+  }
+  .celadon-checkbox-box::after,
+  .celadon-slider-track::before,
+  .celadon-slider-thumb {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 2px solid ButtonText;
+    box-sizing: border-box;
+  }
+  .celadon-checkbox[aria-checked="true"] .celadon-checkbox-box::after,
+  .celadon-slider-indicator::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .celadon-checkbox-mark {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+}

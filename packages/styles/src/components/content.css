@@ -1,0 +1,418 @@
+:where(:root, [data-theme="light"]) {
+  --celadon-content-track: rgb(0 0 0 / 12%);
+  --celadon-badge-red: #eb3b2f;
+}
+
+:where([data-theme="dark"]) {
+  --celadon-content-track: rgb(255 255 255 / 20%);
+  --celadon-badge-red: #eb493d;
+}
+
+.celadon-card,
+.celadon-list-group {
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: var(--celadon-card-surface, var(--celadon-surface));
+  color: var(--celadon-text);
+
+  @supports (corner-shape: superellipse(1.4)) {
+    border-radius: 24px;
+    corner-shape: superellipse(1.4);
+  }
+}
+
+.celadon-card {
+  padding: 16px;
+
+  & > :is(ul, ol):not(.celadon-list-group) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.celadon-list-group {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: clip;
+
+  & > .celadon-list-item {
+    padding-inline: 16px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      inset-inline: 16px;
+      inset-block-end: 0;
+      block-size: 1px;
+      background: var(--celadon-content-track);
+      transform: scaleY(0.5);
+      pointer-events: none;
+    }
+
+    &:has(> .celadon-list-item-icon)::before {
+      inset-inline-start: 56px;
+    }
+
+    &:has(> .celadon-avatar)::before {
+      inset-inline-start: 74px;
+    }
+
+    &:has(:is(a[href], button:enabled):active) {
+      background-color: var(--celadon-content-track);
+    }
+
+    &:has(:is(a[href], button:enabled):active)::before,
+    &:has(+ .celadon-list-item :is(a[href], button:enabled):active)::before {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 180ms ease-out;
+      &::before {
+        transition: opacity 150ms ease-out;
+      }
+    }
+  }
+}
+
+.celadon-list-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-block-size: 54px;
+  padding-block: 10px;
+  color: var(--celadon-text);
+  font-size: 16px;
+  line-height: 1.354;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+
+  &:has(> div > small) {
+    padding-block: 9.33px 10.67px;
+  }
+
+  & > div {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  & > div > small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.372;
+    color: var(--celadon-muted);
+  }
+
+  &[data-arrow]::after {
+    content: "";
+    flex: none;
+    inline-size: 8px;
+    block-size: 8px;
+    margin-inline-start: auto;
+    border: solid currentColor;
+    border-width: 1.4px 1.4px 0 0;
+    opacity: 0.3;
+    transform: translateX(-2px) rotate(45deg);
+    pointer-events: none;
+  }
+
+  &[data-arrow]:dir(rtl)::after {
+    transform: translateX(2px) rotate(-135deg);
+  }
+
+  &[data-arrow] > div > a[href] {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--celadon-focus);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.celadon-list-item-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+
+  & > :is(img, svg) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  & > .celadon-badge {
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline-end: -2px;
+    box-shadow: 0 0 0 1px var(--celadon-surface);
+  }
+}
+
+.celadon-list-item-trailing {
+  margin-inline-start: auto;
+  min-inline-size: 0;
+  max-inline-size: 40%;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--celadon-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.celadon-list-item[data-arrow] > .celadon-list-item-trailing:last-child {
+  margin-inline-end: -8px;
+}
+
+.celadon-avatar,
+.celadon-badge {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex: none;
+  border-radius: 999px;
+  font-weight: 550;
+}
+
+.celadon-avatar {
+  inline-size: 42px;
+  block-size: 42px;
+  overflow: hidden;
+  font-size: 17px;
+  background: color-mix(
+    in srgb,
+    var(--celadon-accent) 13%,
+    var(--celadon-surface)
+  );
+  color: color-mix(in srgb, var(--celadon-accent) 54%, var(--celadon-text));
+
+  & > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.celadon-badge {
+  min-inline-size: 16px;
+  min-block-size: 16px;
+  padding-inline: 4px;
+  font-size: 10px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  background: var(--celadon-badge-red);
+
+  &[data-dot] {
+    min-inline-size: 6px;
+    min-block-size: 6px;
+    padding: 0;
+  }
+
+  @media (forced-colors: active) {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.celadon-separator {
+  margin: 12px 0;
+  border: 0;
+  border-block-start: 1px solid var(--celadon-divider);
+}
+
+.celadon-spinner,
+.celadon-progress-ring {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  color: var(--celadon-accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.celadon-spinner {
+  font-size: 24px;
+  inline-size: 1em;
+  block-size: 1em;
+
+  & > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-90deg);
+    stroke-width: 2.5;
+    stroke-dasharray: 75 100;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: celadon-spin 1s linear infinite;
+    }
+  }
+}
+
+.celadon-progress-ring {
+  inline-size: 48px;
+  block-size: 48px;
+  stroke-width: 4;
+
+  & > circle:first-child {
+    stroke: var(--celadon-content-track);
+    @media (forced-colors: active) {
+      stroke: GrayText;
+    }
+  }
+
+  & > circle:last-child {
+    stroke-dasharray: 100;
+    transform-origin: center;
+    transform: rotate(-90deg);
+  }
+
+  &[aria-valuenow="0"] > circle:last-child {
+    stroke-linecap: butt;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[aria-valuenow] > circle:last-child {
+      transition: stroke-dashoffset 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:not([aria-valuenow]) > circle:last-child {
+      animation: celadon-ring-load 1s linear infinite;
+    }
+  }
+}
+
+.celadon-progress {
+  display: block;
+  inline-size: 100%;
+  block-size: 8px;
+  accent-color: var(--celadon-accent);
+
+  @media (forced-colors: none) {
+    appearance: none;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: var(--celadon-content-track);
+
+    &::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    &::-webkit-progress-value {
+      background: var(--celadon-accent);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+
+    &::-moz-progress-bar {
+      background: var(--celadon-accent);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+
+    &:indeterminate::-moz-progress-bar {
+      background: transparent;
+    }
+
+    &:indeterminate {
+      background-image: linear-gradient(
+        var(--celadon-accent),
+        var(--celadon-accent)
+      );
+      background-size: 30% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: celadon-progress-sweep 1.1s linear infinite;
+        &:dir(rtl) {
+          animation-direction: reverse;
+        }
+      }
+    }
+  }
+}
+
+.celadon-skeleton {
+  display: block;
+  block-size: 1em;
+  border-radius: 8px;
+  background: var(--celadon-fill);
+
+  @media (prefers-reduced-motion: no-preference) {
+    background-image: linear-gradient(
+      100deg,
+      transparent,
+      var(--celadon-surface),
+      transparent
+    );
+    background-size: 60% 100%;
+    background-repeat: no-repeat;
+    animation: celadon-sweep 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes celadon-spin {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes celadon-ring-load {
+  from {
+    transform: rotate(-120deg);
+    stroke-dashoffset: 83.3333;
+  }
+  50% {
+    stroke-dashoffset: 66.6667;
+  }
+  to {
+    transform: rotate(240deg);
+    stroke-dashoffset: 83.3333;
+  }
+}
+
+@keyframes celadon-progress-sweep {
+  from {
+    background-position: -42.857% 50%;
+  }
+  to {
+    background-position: 142.857% 50%;
+  }
+}
+
+@keyframes celadon-sweep {
+  from {
+    background-position: -150% 50%;
+  }
+  to {
+    background-position: 250% 50%;
+  }
+}

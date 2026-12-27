@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://json.schemastore.org/pnpm-workspace.json
+packages:
+  - packages/*
+  - apps/*
+catalog:
+  "@axe-core/playwright": ^4.14.1
+  "@solidjs/vite-plugin": ^3.0.1
+  "@solidjs/web": ^2.0.6
+  "@tailwindcss/cli": ^4.3.5
+  "@types/bun": ^1.5.0
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  "@ui-sdk/core": ^0.1.0-beta.26
+  "@ui-sdk/react": ^0.1.0-beta.26
+  "@ui-sdk/solid": ^0.1.0-beta.26
+  "@ui-sdk/vue": ^0.1.0-beta.26
+  playwright: ^1.66.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  solid-js: ^2.0.6
+  tailwindcss: ^4.3.5
+  typescript: ^7.1.2
+  vite: ^8.4.6
+  vue: ^3.5.48
+tasks:
+  build:
+    dependsOn:
+      - ^build
+  typecheck:
+    dependsOn:
+      - ^build
+pipelines:
+  default:
+    - build
+    - typecheck
+  typecheck:
+    - typecheck
+autoDedupe: true
+allowBuilds:
+  "@parcel/watcher": false

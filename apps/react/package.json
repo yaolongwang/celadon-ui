@@ -1,0 +1,20 @@
+{
+  "name": "@preview/react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "build": "bun --bun vite build --base=./",
+    "typecheck": "bun check -p tsconfig.json"
+  },
+  "dependencies": {
+    "@celadon-ui/react": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "vite": "catalog:"
+  }
+}
